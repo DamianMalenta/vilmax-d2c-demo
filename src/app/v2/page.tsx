@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/server/Header";
 import { FadeIn } from "@/components/client/FadeIn";
+import { ShopComingSoon } from "@/components/server/ShopComingSoon";
 import { products } from "@/lib/master-json";
+import { SHOP_ENABLED, CONTACT } from "@/lib/shop-config";
 
 /**
  * V2 "Editorial" — styl editorial (asymetria, dramatyzm, whitespace).
@@ -31,7 +33,7 @@ export default function V2HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/20" />
         <div className="absolute bottom-0 left-0 right-0 z-10 px-6 pb-16 md:px-16 md:pb-24">
           <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.5em] text-paper/70">
-            Make-to-Order · Lyon · 2026
+            Make-to-Order · Trzcianka · Wielkopolska
           </p>
           <h1 className="max-w-[14ch] text-[clamp(2.5rem,8vw,7rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-paper">
             Paryski design
@@ -122,10 +124,12 @@ export default function V2HomePage() {
                 <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-paper/70">{lavena.collection}</p>
                 <h3 className="mt-3 text-[clamp(1.5rem,4vw,3rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-paper">{lavena.name}</h3>
                 <p className="mt-4 text-sm text-paper/80">{lavena.description.split(".")[0]}.</p>
-                <div className="mt-6 flex items-center gap-4">
-                  <span className="text-lg font-bold tabular-nums text-paper">od {lavena.base_price.toLocaleString("pl-PL")} zł</span>
-                  {lavena.compare_at_price && <span className="text-sm tabular-nums text-paper/50 line-through">{lavena.compare_at_price.toLocaleString("pl-PL")} zł</span>}
-                </div>
+                {SHOP_ENABLED && (
+                  <div className="mt-6 flex items-center gap-4">
+                    <span className="text-lg font-bold tabular-nums text-paper">od {lavena.base_price.toLocaleString("pl-PL")} zł</span>
+                    {lavena.compare_at_price && <span className="text-sm tabular-nums text-paper/50 line-through">{lavena.compare_at_price.toLocaleString("pl-PL")} zł</span>}
+                  </div>
+                )}
               </div>
               <div className="absolute bottom-8 right-8 hidden gap-2 md:flex">
                 {lavena.variants.slice(0, 6).map((v) => (
@@ -144,7 +148,7 @@ export default function V2HomePage() {
                 <div className="absolute bottom-0 left-0 right-0 p-8">
                   <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-paper/70">{sidonie.collection}</p>
                   <h3 className="mt-2 text-[clamp(1.25rem,3vw,2rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-paper">{sidonie.name}</h3>
-                  <p className="mt-3 text-sm font-bold tabular-nums text-paper">od {sidonie.base_price.toLocaleString("pl-PL")} zł</p>
+                  {SHOP_ENABLED && <p className="mt-3 text-sm font-bold tabular-nums text-paper">od {sidonie.base_price.toLocaleString("pl-PL")} zł</p>}
                 </div>
               </Link>
             </FadeIn>
@@ -155,7 +159,7 @@ export default function V2HomePage() {
                 <div className="absolute bottom-0 left-0 right-0 p-8">
                   <p className="text-[11px] font-bold uppercase tracking-[0.4em] text-paper/70">{mara.collection}</p>
                   <h3 className="mt-2 text-[clamp(1.25rem,3vw,2rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-paper">{mara.name}</h3>
-                  <p className="mt-3 text-sm font-bold tabular-nums text-paper">od {mara.base_price.toLocaleString("pl-PL")} zł</p>
+                  {SHOP_ENABLED && <p className="mt-3 text-sm font-bold tabular-nums text-paper">od {mara.base_price.toLocaleString("pl-PL")} zł</p>}
                 </div>
               </Link>
             </FadeIn>
@@ -174,7 +178,7 @@ export default function V2HomePage() {
               <br />
               Wybierz tkaninę, kolor i konfigurację."
             </p>
-            <p className="mt-8 text-[11px] uppercase tracking-[0.4em] text-paper/60">— Vilmax Atelier, Lyon</p>
+            <p className="mt-8 text-[11px] uppercase tracking-[0.4em] text-paper/60">— Vilmax Atelier, Trzcianka</p>
           </div>
         </div>
       </section>
@@ -266,6 +270,9 @@ export default function V2HomePage() {
         </div>
       </section>
 
+      {/* Sklep wkrótce — dyskretna sekcja nad footerem */}
+      <ShopComingSoon variant="light" />
+
       {/* Footer */}
       <footer className="bg-ink px-6 py-16 text-paper md:px-16">
         <div className="mx-auto max-w-[1600px]">
@@ -273,7 +280,7 @@ export default function V2HomePage() {
             <div className="md:col-span-5">
               <p className="text-[clamp(1.5rem,3vw,2.5rem)] font-extrabold tracking-[0.15em]">VILMAX</p>
               <p className="mt-4 max-w-xs text-sm text-paper/50">
-                Meble tapicerowane klasy premium.<br />Make-to-Order. Produkcja Europa.
+                Atelier mebli tapicerowanych.<br />Make-to-Order. Trzcianka, Wielkopolska.
               </p>
             </div>
             <div className="md:col-span-3 md:col-start-7">
@@ -285,18 +292,17 @@ export default function V2HomePage() {
               </ul>
             </div>
             <div className="md:col-span-3">
-              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-paper/40">Pomoc</p>
+              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-paper/40">Kontakt</p>
               <ul className="space-y-3 text-sm text-paper/70">
-                <li>Dostawa z umówionym terminem</li>
-                <li>Zwroty 30 dni</li>
-                <li>Gwarancja 2 lata</li>
-                <li>Raty 3x0%</li>
+                <li><a href={CONTACT.phoneHref} className="hover:text-paper">{CONTACT.phone}</a></li>
+                <li><a href={CONTACT.emailHref} className="hover:text-paper">{CONTACT.email}</a></li>
+                <li className="text-paper/50">ul. Wspólna 3, 64-980 Trzcianka</li>
               </ul>
             </div>
           </div>
           <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-paper/10 pt-8 text-[10px] text-paper/30 md:flex-row md:items-center">
-            <span>© 2026 Vilmax. Demo D2C — V2 Editorial.</span>
-            <span>Make-to-Order · Lyon · Europa</span>
+            <span>© 2026 Vilmax · NIP 7631844521 · REGON 572115190</span>
+            <span>Make-to-Order · Trzcianka · Wielkopolska</span>
           </div>
         </div>
       </footer>

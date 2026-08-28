@@ -5,6 +5,7 @@ import { CrossSell } from "@/components/server/CrossSell";
 import { PdpGallery, PdpPanel } from "@/components/client/PdpInteractive";
 import { fetchProduct, fetchAllProducts } from "@/lib/api";
 import { products as allProductsMock } from "@/lib/master-json";
+import { SHOP_ENABLED } from "@/lib/shop-config";
 
 export async function generateStaticParams() {
   return allProductsMock.map((p) => ({ sku: p.sku }));
@@ -38,7 +39,7 @@ export default async function V1ProductPage({
         aria-label="Breadcrumb"
       >
         <p className="text-[11px] text-ash">
-          <span>Accueil</span>
+          <span>Strona główna</span>
           <span className="mx-2">/</span>
           <span>{product.category_name}</span>
           <span className="mx-2">/</span>
@@ -60,13 +61,13 @@ export default async function V1ProductPage({
                 {product.name}
               </h1>
 
-              {product.badge && (
+              {SHOP_ENABLED && product.badge && (
                 <span className="mt-3 inline-block bg-paper px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-ink border border-line">
                   {product.badge}
                 </span>
               )}
 
-              {product.rating && product.reviews_count && (
+              {SHOP_ENABLED && product.rating && product.reviews_count && (
                 <div className="mt-3 flex items-center gap-2">
                   <span className="text-xs text-ash">
                     {"★".repeat(Math.round(product.rating))}
@@ -78,23 +79,27 @@ export default async function V1ProductPage({
                 </div>
               )}
 
-              <div className="mt-6 flex items-baseline gap-3">
-                <span className="text-3xl font-bold tabular-nums text-ink">
-                  {product.base_price.toLocaleString("pl-PL")} zł
-                </span>
-                {product.compare_at_price && (
-                  <span className="text-lg tabular-nums text-promo line-through">
-                    {product.compare_at_price.toLocaleString("pl-PL")} zł
+              {SHOP_ENABLED && (
+                <div className="mt-6 flex items-baseline gap-3">
+                  <span className="text-3xl font-bold tabular-nums text-ink">
+                    {product.base_price.toLocaleString("pl-PL")} zł
                   </span>
-                )}
-              </div>
-              <p className="mt-1 text-[10px] text-ash">
-                Raty 3x0% ·{" "}
-                {(product.base_price / 3).toLocaleString("pl-PL", {
-                  maximumFractionDigits: 0,
-                })}{" "}
-                zł x 3
-              </p>
+                  {product.compare_at_price && (
+                    <span className="text-lg tabular-nums text-promo line-through">
+                      {product.compare_at_price.toLocaleString("pl-PL")} zł
+                    </span>
+                  )}
+                </div>
+              )}
+              {SHOP_ENABLED && (
+                <p className="mt-1 text-[10px] text-ash">
+                  Raty 3x0% ·{" "}
+                  {(product.base_price / 3).toLocaleString("pl-PL", {
+                    maximumFractionDigits: 0,
+                  })}{" "}
+                  zł x 3
+                </p>
+              )}
 
               <p className="mt-6 text-sm leading-relaxed text-graphite">
                 {product.description}

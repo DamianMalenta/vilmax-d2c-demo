@@ -38,7 +38,7 @@ export const products: ProductCatalog = [
     base_price: 4500,
     compare_at_price: 4990,
     description:
-      "Paryski design spotyka bezkompromisową wygodę. Lavena to narożnik klasy premium, w którym każdy detal został przemyślany — od ręcznie układanych sprężyn falistych po welurowe bouclé tkane w Lyonie. Asymetryczna bryła z funkcją spania sprawia, że salon staje się przestrzenią do życia, nie tylko do siedzenia.",
+      "Paryski design spotyka bezkompromisową wygodę. Lavena to narożnik klasy premium, w którym każdy detal został przemyślany — od ręcznie układanych sprężyn falistych po welurowe bouclé. Asymetryczna bryła z funkcją spania sprawia, że salon staje się przestrzenią do życia, nie tylko do siedzenia.",
     tech_specs: [
       "Pianka HR 30 kg/m³",
       "Sprężyny faliste",

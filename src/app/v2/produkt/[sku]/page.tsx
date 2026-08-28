@@ -4,6 +4,7 @@ import { CrossSell } from "@/components/server/CrossSell";
 import { PdpGallery, PdpPanel } from "@/components/client/PdpInteractive";
 import { fetchProduct, fetchAllProducts } from "@/lib/api";
 import { products as allProductsMock } from "@/lib/master-json";
+import { SHOP_ENABLED } from "@/lib/shop-config";
 
 export async function generateStaticParams() {
   return allProductsMock.map((p) => ({ sku: p.sku }));
@@ -34,7 +35,7 @@ export default async function V2ProductPage({
 
       <nav className="mx-auto max-w-[1600px] px-6 pt-28 md:px-16 md:pt-36" aria-label="Breadcrumb">
         <p className="text-[11px] uppercase tracking-[0.2em] text-ash">
-          <span>Accueil</span>
+          <span>Strona główna</span>
           <span className="mx-3 text-line">/</span>
           <span>{product.category_name}</span>
           <span className="mx-3 text-line">/</span>
@@ -53,10 +54,10 @@ export default async function V2ProductPage({
               <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-ink">{product.name}</h1>
 
               <div className="mt-4 flex flex-wrap items-center gap-4">
-                {product.badge && (
+                {SHOP_ENABLED && product.badge && (
                   <span className="bg-ink px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-paper">{product.badge}</span>
                 )}
-                {product.rating && product.reviews_count && (
+                {SHOP_ENABLED && product.rating && product.reviews_count && (
                   <span className="text-xs text-ash">
                     {"★".repeat(Math.round(product.rating))}{"☆".repeat(5 - Math.round(product.rating))}{" "}
                     <span className="ml-1">{product.rating} ({product.reviews_count})</span>
@@ -64,21 +65,23 @@ export default async function V2ProductPage({
                 )}
               </div>
 
-              <div className="mt-8 border-y border-line py-6">
-                <div className="flex items-baseline gap-4">
-                  <span className="text-[clamp(2rem,4vw,3rem)] font-extrabold tabular-nums leading-none text-ink">
-                    {product.base_price.toLocaleString("pl-PL")}<span className="text-lg font-medium"> zł</span>
-                  </span>
-                  {product.compare_at_price && (
-                    <span className="text-lg tabular-nums text-promo line-through">{product.compare_at_price.toLocaleString("pl-PL")} zł</span>
-                  )}
+              {SHOP_ENABLED && (
+                <div className="mt-8 border-y border-line py-6">
+                  <div className="flex items-baseline gap-4">
+                    <span className="text-[clamp(2rem,4vw,3rem)] font-extrabold tabular-nums leading-none text-ink">
+                      {product.base_price.toLocaleString("pl-PL")}<span className="text-lg font-medium"> zł</span>
+                    </span>
+                    {product.compare_at_price && (
+                      <span className="text-lg tabular-nums text-promo line-through">{product.compare_at_price.toLocaleString("pl-PL")} zł</span>
+                    )}
+                  </div>
+                  <p className="mt-3 text-xs text-ash">
+                    lub <span className="font-semibold text-ink">
+                      {(product.base_price / 3).toLocaleString("pl-PL", { maximumFractionDigits: 0 })} zł × 3
+                    </span> — Raty 3x0%
+                  </p>
                 </div>
-                <p className="mt-3 text-xs text-ash">
-                  lub <span className="font-semibold text-ink">
-                    {(product.base_price / 3).toLocaleString("pl-PL", { maximumFractionDigits: 0 })} zł × 3
-                  </span> — Raty 3x0%
-                </p>
-              </div>
+              )}
 
               <p className="mt-8 text-[15px] leading-[1.7] text-graphite">{product.description}</p>
 

@@ -35,7 +35,7 @@ export default async function V1CategoryPage({
       <section className="border-b border-line bg-offwhite px-6 pb-10 pt-32 md:px-12 md:pt-40">
         <div className="mx-auto max-w-[1600px]">
           <nav className="mb-4 text-[11px] text-ash" aria-label="Breadcrumb">
-            <span>Accueil</span>
+            <span>Strona główna</span>
             <span className="mx-2">/</span>
             <span className="text-graphite">{category.name}</span>
           </nav>

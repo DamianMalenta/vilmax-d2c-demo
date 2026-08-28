@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOP_ENABLED } from "@/lib/shop-config";
 import type { Product } from "@/lib/types";
 
 /**
@@ -45,9 +46,11 @@ export function CrossSell({
                   {p.collection}
                 </p>
                 <p className="text-sm font-medium text-ink">{p.name}</p>
-                <p className="mt-1 text-sm font-bold tabular-nums text-ink">
-                  {p.base_price.toLocaleString("pl-PL")} zł
-                </p>
+                {SHOP_ENABLED && (
+                  <p className="mt-1 text-sm font-bold tabular-nums text-ink">
+                    {p.base_price.toLocaleString("pl-PL")} zł
+                  </p>
+                )}
               </div>
             </Link>
           );

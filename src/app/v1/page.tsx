@@ -4,6 +4,7 @@ import { Header } from "@/components/server/Header";
 import { TrustBadges } from "@/components/server/TrustBadges";
 import { ProductCard } from "@/components/server/ProductCard";
 import { FadeIn } from "@/components/client/FadeIn";
+import { ShopComingSoon } from "@/components/server/ShopComingSoon";
 import { products } from "@/lib/master-json";
 
 /**
@@ -119,6 +120,8 @@ export default function V1HomePage() {
           </div>
         </div>
       </section>
+
+      <ShopComingSoon variant="light" />
 
       {/* Footer */}
       <footer className="bg-ink px-6 py-12 text-paper md:px-12">

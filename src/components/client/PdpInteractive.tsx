@@ -1,10 +1,12 @@
 "use client";
 
 import { Suspense, useEffect } from "react";
+import Link from "next/link";
 import { ProductGallery } from "./ProductGallery";
 import { SwatchSelector } from "./SwatchSelector";
 import { AddToCartButton } from "./AddToCartButton";
 import { useVariantStore } from "@/store/variantStore";
+import { SHOP_ENABLED, CONTACT } from "@/lib/shop-config";
 import type { Product, ProductVariant } from "@/lib/types";
 
 interface PdpInteractiveProps {
@@ -70,17 +72,28 @@ export function PdpPanel({ product }: PdpInteractiveProps) {
         />
       </Suspense>
 
-      <AddToCartButton product={product} variant={activeVariant} />
+      {SHOP_ENABLED ? (
+        <AddToCartButton product={product} variant={activeVariant} />
+      ) : (
+        <Link
+          href={CONTACT.phoneHref}
+          className="block w-full border border-ink py-4 text-center text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-paper"
+        >
+          Zapytaj o realizację
+        </Link>
+      )}
 
       <div className="flex flex-wrap items-center gap-4 text-[10px] text-ash">
         <span className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-promo" />
+          <span className="h-1.5 w-1.5 rounded-full bg-graphite" />
           Produkcja po zamówieniu
         </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-graphite" />
-          Dostawa z umówionym terminem
-        </span>
+        {SHOP_ENABLED && (
+          <span className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-promo" />
+            Dostawa z umówionym terminem
+          </span>
+        )}
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Header } from "@/components/server/Header";
 import { FadeIn } from "@/components/client/FadeIn";
+import { ShopComingSoon } from "@/components/server/ShopComingSoon";
 import { products } from "@/lib/master-json";
 
 /**
@@ -86,7 +87,7 @@ export default function V3HomePage() {
             className="mb-6 text-[11px] font-medium uppercase tracking-[0.5em]"
             style={{ color: "#e8b04b" }}
           >
-            Showroom · Lyon · 2026
+            Showroom · Trzcianka · Wielkopolska
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -352,7 +353,7 @@ export default function V3HomePage() {
                 VILMAX
               </p>
               <p className="mt-4 max-w-xs text-sm text-paper/50">
-                Showroom immersyjny. Make-to-Order. Lyon.
+                Showroom immersyjny. Make-to-Order. Trzcianka.
               </p>
             </div>
             <div className="md:col-span-3 md:col-start-7">
@@ -381,6 +382,8 @@ export default function V3HomePage() {
           </div>
         </div>
       </footer>
+
+      <ShopComingSoon variant="dark" />
     </>
   );
 }

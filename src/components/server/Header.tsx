@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CartButton } from "@/components/client/CartButton";
 import { categories } from "@/lib/master-json";
+import { SHOP_ENABLED } from "@/lib/shop-config";
 
 /**
  * Header — przezroczysty nagłówek (Glassmorphism) na hero,
@@ -42,7 +43,7 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-6">
-          <CartButton />
+          {SHOP_ENABLED && <CartButton />}
         </div>
       </div>
     </header>

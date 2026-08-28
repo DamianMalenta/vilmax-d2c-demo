@@ -4,6 +4,7 @@ import { CrossSell } from "@/components/server/CrossSell";
 import { PdpGallery, PdpPanel } from "@/components/client/PdpInteractive";
 import { fetchProduct, fetchAllProducts } from "@/lib/api";
 import { products as allProductsMock } from "@/lib/master-json";
+import { SHOP_ENABLED } from "@/lib/shop-config";
 
 export async function generateStaticParams() {
   return allProductsMock.map((p) => ({ sku: p.sku }));
@@ -74,7 +75,7 @@ export default async function V3ProductPage({
                 </h1>
 
                 <div className="mt-4 flex flex-wrap items-center gap-4">
-                  {product.badge && (
+                  {SHOP_ENABLED && product.badge && (
                     <span
                       className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-ink"
                       style={{ background: "#e8b04b" }}
@@ -82,7 +83,7 @@ export default async function V3ProductPage({
                       {product.badge}
                     </span>
                   )}
-                  {product.rating && product.reviews_count && (
+                  {SHOP_ENABLED && product.rating && product.reviews_count && (
                     <span className="text-xs text-paper/60">
                       {"★".repeat(Math.round(product.rating))}
                       {"☆".repeat(5 - Math.round(product.rating))}{" "}
@@ -93,33 +94,35 @@ export default async function V3ProductPage({
                   )}
                 </div>
 
-                {/* Cena — gold border */}
-                <div
-                  className="mt-8 border-y py-6"
-                  style={{ borderColor: "rgba(232,176,75,0.2)" }}
-                >
-                  <div className="flex items-baseline gap-4">
-                    <span className="text-[clamp(2rem,4vw,3rem)] font-extrabold tabular-nums leading-none">
-                      {product.base_price.toLocaleString("pl-PL")}
-                      <span className="text-lg font-medium"> zł</span>
-                    </span>
-                    {product.compare_at_price && (
-                      <span className="text-lg tabular-nums text-paper/40 line-through">
-                        {product.compare_at_price.toLocaleString("pl-PL")} zł
+                {/* Cena — gold border (tylko gdy sklep aktywny) */}
+                {SHOP_ENABLED && (
+                  <div
+                    className="mt-8 border-y py-6"
+                    style={{ borderColor: "rgba(232,176,75,0.2)" }}
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="text-[clamp(2rem,4vw,3rem)] font-extrabold tabular-nums leading-none">
+                        {product.base_price.toLocaleString("pl-PL")}
+                        <span className="text-lg font-medium"> zł</span>
                       </span>
-                    )}
+                      {product.compare_at_price && (
+                        <span className="text-lg tabular-nums text-paper/40 line-through">
+                          {product.compare_at_price.toLocaleString("pl-PL")} zł
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-3 text-xs text-paper/50">
+                      lub{" "}
+                      <span className="font-semibold" style={{ color: "#e8b04b" }}>
+                        {(product.base_price / 3).toLocaleString("pl-PL", {
+                          maximumFractionDigits: 0,
+                        })}{" "}
+                        zł × 3
+                      </span>{" "}
+                      — Raty 3x0%
+                    </p>
                   </div>
-                  <p className="mt-3 text-xs text-paper/50">
-                    lub{" "}
-                    <span className="font-semibold" style={{ color: "#e8b04b" }}>
-                      {(product.base_price / 3).toLocaleString("pl-PL", {
-                        maximumFractionDigits: 0,
-                      })}{" "}
-                      zł × 3
-                    </span>{" "}
-                    — Raty 3x0%
-                  </p>
-                </div>
+                )}
 
                 <p className="mt-8 text-[15px] leading-[1.7] text-paper/70">
                   {product.description}
